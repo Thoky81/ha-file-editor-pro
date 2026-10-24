@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.50 — Select all in the editor menus
+
+- **Select all** added to the editor's right-click menu (after Paste) and to the pencil (✎) menu (after Redo). It selects the whole file — handy on touch devices where there's no keyboard shortcut.
+
 ## 1.11.49 — Hide folders from the Explorer
 
 Icon packs and HACS bundles can hold tens of thousands of files you never browse, and the Explorer used to scan all of them on every load and refresh.
