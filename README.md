@@ -3,7 +3,6 @@
 [![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FThoky81%2Fha-file-editor-pro%2Fmain%2Ffile_editor_pro%2Fconfig.yaml&query=%24.version&label=version&color=blue)](file_editor_pro/CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Architectures](https://img.shields.io/badge/arch-amd64%20%7C%20aarch64%20%7C%20armv7%20%7C%20armhf%20%7C%20i386-lightgrey)
-[![Buy me a beer](https://img.shields.io/badge/Buy%20me%20a%20beer-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/thoky81)
 
 A modern, multi-tab editor for your Home Assistant configuration, running as a Home Assistant **app** (add-on) in the sidebar. It feels like a light VS Code, but knows Home Assistant: it completes your entity IDs and services, checks YAML and Jinja as you type, previews templates, checks the config, reloads and restarts, and commits to git.
 
@@ -51,9 +50,6 @@ The UI is only served through Ingress (no open port). Every file path is checked
 - **File editor** (the official app): simple and small, one file at a time. Good for a quick fix.
 - **Studio Code Server**: the full VS Code with its extensions, but much heavier.
 - **File Editor Pro** sits in between: light and fast, made for Home Assistant config work, with git and Home Assistant actions built in.
-
-## Support
-If this saves you time or you just like it, you can [buy me a beer 🍺](https://ko-fi.com/thoky81). Thank you!
 
 ## License
 MIT. Issues and ideas: [GitHub issues](https://github.com/Thoky81/ha-file-editor-pro/issues).
