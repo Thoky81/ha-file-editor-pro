@@ -9,7 +9,7 @@ A modern, multi-tab editor for your Home Assistant configuration, served via Ing
 1. In Home Assistant, go to **Settings → Add-ons → Add-on Store**.
 2. Click the **⋮** menu (top-right) → **Repositories**.
 3. Add `https://github.com/Thoky81/ha-file-editor-pro` and click **Add**.
-4. Scroll to the bottom of the store; you'll see **Thoky's Home Assistant Add-ons**. Install **File Editor Pro**.
+4. Scroll to the bottom of the store; you'll see **HA File Editor Pro**. Install **File Editor Pro**.
 5. Start the add-on. The sidebar panel appears automatically (Ingress is enabled).
 
 ---

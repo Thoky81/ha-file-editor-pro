@@ -1,4 +1,4 @@
-# Thoky's Home Assistant Add-ons
+# HA File Editor Pro
 
 Home Assistant add-on repository hosting:
 
