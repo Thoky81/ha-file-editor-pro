@@ -1421,7 +1421,7 @@ automation:
     condition:
       condition: template
       value_template: &gt;
-        {% if is_state('person.tomas', 'home') %}
+        {% if is_state('person.alex', 'home') %}
           true
         {% endif %}
     action:
@@ -2072,14 +2072,14 @@ const FILES = {
 `# Home Assistant Configuration
 homeassistant:
   name: My Home
-  latitude: 48.1486
-  longitude: 17.1077
-  elevation: 151
+  latitude: 52.3731
+  longitude: 4.8922
+  elevation: 0
   unit_system: metric
-  time_zone: Europe/Bratislava
-  country: SK
+  time_zone: Europe/Amsterdam
+  country: NL
   currency: EUR
-  language: sk
+  language: en
 
 # Includes
 automation: !include automations.yaml
@@ -2137,7 +2137,7 @@ frontend:
 
 - id: 'vacuum_morning'
   alias: Vacuum - Morning Cleaning
-  description: Start Roborock at 9am weekdays
+  description: Start the robot vacuum at 9am on weekdays
   trigger:
     - platform: time
       at: '09:00:00'
@@ -2150,7 +2150,7 @@ frontend:
   action:
     - service: vacuum.start
       target:
-        entity_id: vacuum.roborock_qrevo_edge
+        entity_id: vacuum.robot_vacuum
   mode: single
 
 - id: 'irrigation_zone1'
@@ -2160,7 +2160,7 @@ frontend:
       at: '06:30:00'
   condition:
     - condition: numeric_state
-      entity_id: sensor.netatmo_rain_1h
+      entity_id: sensor.rain_last_hour
       below: 5
     - condition: state
       entity_id: input_boolean.irrigation_enabled
@@ -2180,7 +2180,7 @@ frontend:
 `notify_all:
   alias: Notify All Devices
   sequence:
-    - service: notify.tomas_jitka
+    - service: notify.family
       data:
         title: "{{ title }}"
         message: "{{ message }}"
@@ -2213,8 +2213,8 @@ good_night:
 `# Secrets — NOT committed to git
 openai_api_key:         sk-...
 anthropic_api_key:      sk-ant-...
-netatmo_client_id:      your_netatmo_client_id
-netatmo_client_secret:  your_netatmo_client_secret
+weather_client_id:      your_weather_client_id
+weather_client_secret:  your_weather_client_secret
 vapid_private_key:      your_vapid_private_key
 `},
   'packages/lights.yaml': { mode:'yaml', gitStatus:null, content:
@@ -2296,9 +2296,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
   "domain": "my_integration",
   "name": "My Integration",
   "version": "1.0.0",
-  "documentation": "https://github.com/tomas/my_ha_integration",
+  "documentation": "https://github.com/example/my_integration",
   "dependencies": [],
-  "codeowners": ["@tomas"],
+  "codeowners": ["@example"],
   "requirements": ["aiohttp==3.9.1"],
   "iot_class": "local_polling",
   "config_flow": true

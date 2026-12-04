@@ -6,11 +6,11 @@ A modern, multi-tab editor for your Home Assistant configuration, served via Ing
 
 ## Installation
 
-1. In Home Assistant, go to **Settings → Add-ons → Add-on Store**.
+1. In Home Assistant, open the app store: **Settings → Apps** (called **Add-ons → Add-on Store** before 2026.2).
 2. Click the **⋮** menu (top-right) → **Repositories**.
 3. Add `https://github.com/Thoky81/ha-file-editor-pro` and click **Add**.
 4. Scroll to the bottom of the store; you'll see **HA File Editor Pro**. Install **File Editor Pro**.
-5. Start the add-on. The sidebar panel appears automatically (Ingress is enabled).
+5. Start the app. The sidebar panel appears automatically (Ingress is enabled).
 
 ---
 
@@ -113,11 +113,13 @@ To push over SSH, drop your private key in `/ssl/` on the host (mounted read-onl
 ## Permissions & what the add-on accesses
 
 - **`/config` read-write** — full file browser, edit and upload files into your HA config.
+- **`/share`, `/addons`, `/media` read-write** — shown as extra roots in the file tree.
 - **`/ssl` read-only** — to read SSH keys for git push.
+- **`/backup` read-only** — browse backups without being able to change them.
 - **`homeassistant_api: true`** — enables the Supervisor-issued token for `/api/states`, `/api/services`, `/api/template`, and the `homeassistant.restart` + `*.reload` service calls.
 - **Ingress enabled** — the UI is only reachable through the HA sidebar, never exposed on a random port.
 
-File access is strictly scoped to `/config`; paths containing `..` or leading slashes are rejected by the backend.
+File access is limited to these folders (only the ones that exist are shown); every path is resolved on the server and rejected if it would escape them, including through symlinks.
 
 ---
 

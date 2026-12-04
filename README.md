@@ -1,40 +1,55 @@
 # HA File Editor Pro
 
-Home Assistant add-on repository hosting:
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2FThoky81%2Fha-file-editor-pro%2Fmain%2Ffile_editor_pro%2Fconfig.yaml&query=%24.version&label=version&color=blue)](file_editor_pro/CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Architectures](https://img.shields.io/badge/arch-amd64%20%7C%20aarch64%20%7C%20armv7%20%7C%20armhf%20%7C%20i386-lightgrey)
 
-- **[File Editor Pro](./file_editor_pro)** — a modern multi-tab editor for your HA config with YAML validation, fold gutters, cross-file search, git-style badges, a collapsible file tree, HA-aware autocomplete, a command palette, YAML snippets and a Jinja template preview.
+A modern, multi-tab editor for your Home Assistant configuration, running as a Home Assistant **app** (add-on) in the sidebar. It feels like a light VS Code, but knows Home Assistant: it completes your entity IDs and services, checks YAML and Jinja as you type, previews templates, checks the config, reloads and restarts, and commits to git.
 
-## Preview
+[![Add this repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FThoky81%2Fha-file-editor-pro)
 
-![Main view — GitHub Light](docs/screenshots/01-main-light.png)
-*Main view in the default GitHub Light theme: file tree with git status badges, syntax highlighting, fold gutters, breadcrumb, visible whitespace dots, Save button, status bar with HA actions, and a floating pencil menu for editor commands.*
+![Main view in the GitHub Light theme](docs/screenshots/01-main-light.png)
 
-![Main view — HA Dark](docs/screenshots/02-main-dark.png)
-*Same app in the HA Dark theme. Eight themes ship in total (five light, three dark); switch via Settings or the command palette.*
+## Features
+- **Editing:** multi-tab with preview tabs, split view, YAML / Python / JSON highlighting, fold gutters, indent guides or indent rainbow, rainbow brackets, minimap, find and replace with regex, toggle comment, select all on touch devices.
+- **Home Assistant aware:** autocomplete for entity IDs and services, live YAML validation, a Jinja checker with fix hints, and a Jinja template preview rendered by your Home Assistant.
+- **Home Assistant actions:** check config, restart, and reload automations, scripts, scenes, templates, groups or helpers from the status bar.
+- **Git:** real git on `/config`: change list with M / A / U / D badges, selective staging, commit, pull, push, a history browser with restore, and *Stop tracking* for folders such as HACS integrations. Secrets are in the default `.gitignore`.
+- **Files:** a file tree with upload, download, rename, duplicate and delete; cross-file search; folders you never browse (icon packs) can be hidden from the tree to keep it fast.
+- **Command palette** (`Ctrl+Shift+P`) with every command, YAML snippets and quick file open.
+- **8 themes** (5 light, 3 dark) plus a theme editor, and a built-in terminal.
 
-![Settings modal](docs/screenshots/05-settings.png)
-*Settings modal — theme picker, editor font size, tab size, indent style, indent guides, show-whitespace, line wrapping. Preferences persist in `localStorage`.*
+The full list with shortcuts is in the [documentation](file_editor_pro/DOCS.md); every change is in the [changelog](file_editor_pro/CHANGELOG.md).
 
-![Command palette with snippet search](docs/screenshots/04-cmdpal.png)
-*Command palette (`Ctrl+Shift+P`). Fuzzy-filter across file ops, views, git, HA actions, YAML snippets, and every file in the tree.*
+## Install
+1. Click the **Add repository** button above, or add it by hand: in Home Assistant open the app store (**Settings → Apps**, called **Add-ons** before 2026.2), then **⋮ → Repositories**, and add `https://github.com/Thoky81/ha-file-editor-pro`.
+2. Install **File Editor Pro** from the store and start it.
+3. Open it from the sidebar (*File Editor Pro*). It runs through Ingress, so it is only reachable inside Home Assistant.
 
-![Pencil action menu](docs/screenshots/06-fab-menu.png)
-*Floating pencil menu at bottom-right: undo, redo, toggle comment, indent/outdent, fold at cursor, fold/unfold all, find, replace.*
+Optional: set a git name and email on the app's **Configuration** tab for your commits.
 
-![Jinja template preview](docs/screenshots/07-jinja.png)
-*Jinja template preview (`Ctrl+Alt+J`). Split-pane modal renders through HA's `/api/template`. Seeds from editor selection; `Ctrl+Enter` renders.*
+## Screenshots
+| | |
+|---|---|
+| ![HA Dark theme](docs/screenshots/02-main-dark.png) HA Dark theme | ![Cream theme](docs/screenshots/03-main-cream.png) Cream theme |
+| ![Command palette with YAML snippets](docs/screenshots/04-cmdpal.png) Command palette with YAML snippets | ![Settings](docs/screenshots/05-settings.png) Settings |
+| ![Editor actions menu](docs/screenshots/06-fab-menu.png) Editor actions menu (handy on tablets) | ![Jinja template preview](docs/screenshots/07-jinja.png) Jinja template preview |
+| ![File context menu](docs/screenshots/08-context-menu.png) File context menu | ![Indent rainbow](docs/screenshots/00-rainbow.png) Indent rainbow |
 
-![Tree context menu](docs/screenshots/08-context-menu.png)
-*Right-click on any tree item for Open, Rename, Duplicate, New File/Folder, Upload, Download, Delete.*
+## What the app can access
+| | Access | Why |
+|---|---|---|
+| `/config` | read and write | your Home Assistant configuration, the main thing you edit |
+| `/share`, `/addons`, `/media` | read and write | other folders apps commonly use, shown as extra roots in the tree |
+| `/ssl`, `/backup` | read only | SSH keys for git push; backups can be browsed but not changed |
+| Home Assistant API | yes | entity and service autocomplete, template preview, check config, reload and restart |
 
-## Installation
+The UI is only served through Ingress (no open port). Every file path is checked on the server so it can't escape these folders.
 
-1. In Home Assistant go to **Settings → Add-ons → Add-on Store**.
-2. Click the ⋮ menu (top-right) → **Repositories**.
-3. Add this URL:
+## How it compares
+- **File editor** (the official app): simple and small, one file at a time. Good for a quick fix.
+- **Studio Code Server**: the full VS Code with its extensions, but much heavier.
+- **File Editor Pro** sits in between: light and fast, made for Home Assistant config work, with git and Home Assistant actions built in.
 
-   ```
-   https://github.com/Thoky81/ha-file-editor-pro
-   ```
-
-4. The add-ons from this repo will appear at the bottom of the store. Install **File Editor Pro**, start it, and open the Web UI (or use the sidebar panel — ingress is enabled).
+## License
+MIT. Issues and ideas: [GitHub issues](https://github.com/Thoky81/ha-file-editor-pro/issues).

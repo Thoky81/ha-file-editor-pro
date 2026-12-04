@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.51 — Generic demo files
+
+- The sample files shown when the editor runs without a backend (the demo) now use generic names and an example location instead of the author's own entities, notify service and city.
+
 ## 1.11.50 — Select all in the editor menus
 
 - **Select all** added to the editor's right-click menu (after Paste) and to the pencil (✎) menu (after Redo). It selects the whole file — handy on touch devices where there's no keyboard shortcut.
